@@ -4,6 +4,7 @@
 
 export const CERTS = {
   secplus: { name: 'Security+ (SY0-701)', why: 'Named in about half of the postings we analysed and a hard requirement in many.', domains: ['General Security Concepts', 'Threats, Vulnerabilities & Mitigations', 'Security Architecture', 'Security Operations', 'Program Management & Oversight'] },
+  netplus: { name: 'Network+ (N10-009)', why: 'Named in 11 of 104 postings; it is the fundamentals layer under almost every SOC and IAM task: ports, routing, DNS, DHCP, VLANs and troubleshooting.', domains: ['Networking Concepts', 'Network Implementation', 'Network Operations', 'Network Security', 'Network Troubleshooting'] },
   aplus: { name: 'A+ (220-1201 / 220-1202)', why: 'Rare in cyber JDs directly, but it is the cheapest proof of the IT fundamentals that help-desk-to-security roles want.', domains: ['Hardware & Networking', 'Operating Systems', 'Security', 'Troubleshooting & Operations'] },
   secai: { name: 'SecAI+', why: 'Newer CompTIA credential on securing AI systems and using AI in security work. Check the current objectives on comptia.org.', domains: ['AI Security Concepts', 'Securing AI Systems', 'AI-Assisted Security Operations', 'AI Governance & Risk'] },
   secx: { name: 'SecurityX (formerly CASP+)', why: 'Advanced, not entry level. Included for the long-term path and for architecture thinking.', domains: ['Governance, Risk & Compliance', 'Security Architecture', 'Security Engineering', 'Security Operations'] },
@@ -81,4 +82,8 @@ export const QUESTIONS = {
   ],
 };
 
-export const CERT_KEYS = Object.keys(CERTS);
+import { EXTRA } from './questions_core.js';
+for (const k of Object.keys(EXTRA)) QUESTIONS[k] = [...(QUESTIONS[k] || []), ...EXTRA[k]];
+// Core certs (the three most-named foundation certs) come first, advanced ones after.
+export const CORE_KEYS = ['secplus', 'aplus', 'netplus'];
+export const CERT_KEYS = [...CORE_KEYS, ...Object.keys(CERTS).filter((k) => !CORE_KEYS.includes(k))];

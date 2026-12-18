@@ -1,8 +1,8 @@
 import { h, shuffle, pct, barRow } from '../lib.js';
-import { CERTS, QUESTIONS, CERT_KEYS } from '../data/questions.js';
+import { CERTS, QUESTIONS, CERT_KEYS, CORE_KEYS } from '../data/questions.js';
 import { MARKET } from '../data/market.js';
 
-const CERT_MARKET = { secplus: 'Security+', aplus: 'A+', cysa: 'CySA+', secx: 'CASP+/SecurityX' };
+const CERT_MARKET = { secplus: 'Security+', aplus: 'A+', netplus: 'Network+', cysa: 'CySA+', secx: 'CASP+/SecurityX' };
 
 export function certs(args, st, save) {
   const key = args[0];
@@ -11,9 +11,7 @@ export function certs(args, st, save) {
 }
 
 function list(st) {
-  return h('div', null, h('h1', null, 'Certification prep'),
-    h('p', { class: 'sub' }, 'Original practice questions mapped to the published exam domains. Use them to find gaps, then study from official objectives and a full-length course.'),
-    h('div', { class: 'grid g2' }, CERT_KEYS.map((k) => {
+  const card = (k) => {
       const c = CERTS[k]; const s = st.quiz[k]; const total = QUESTIONS[k].length;
       const mk = CERT_MARKET[k] && MARKET.all.certs.find(([n]) => n === CERT_MARKET[k]);
       return h('div', { class: 'card' },
@@ -24,8 +22,14 @@ function list(st) {
         h('div', { class: 'row', style: 'margin-top:8px' },
           h('a', { class: 'btn', href: `#/certs/${k}/all` }, 'Practise all domains'),
           c.domains.map((d, i) => h('a', { class: 'btn ghost', href: `#/certs/${k}/${i}` }, d))));
-    })),
-    h('div', { class: 'note' }, 'The question banks are a starter set that you can grow: add entries to site/js/data/questions.js (see the file header for the format). SecAI+ and SecurityX questions are lighter because the credentials are newer or advanced; check the current official objectives on comptia.org.'));
+  };
+  return h('div', null, h('h1', null, 'Certification prep'),
+    h('p', { class: 'sub' }, 'Original practice questions mapped to the published exam domains. Use them to find gaps, then study from official objectives and a full-length course.'),
+    h('h2', null, 'Core certs: start here'),
+    h('div', { class: 'grid g2' }, CERT_KEYS.filter((k) => CORE_KEYS.includes(k)).map(card)),
+    h('h2', null, 'Advanced and specialist'),
+    h('div', { class: 'grid g2' }, CERT_KEYS.filter((k) => !CORE_KEYS.includes(k)).map(card)),
+    h('div', { class: 'note' }, 'Security+, A+ and Network+ have the deepest banks, but all of them are starter sets that you can grow: add entries to site/js/data/questions.js (see the file header for the format). SecAI+ and SecurityX questions are lighter because the credentials are newer or advanced; check the current official objectives on comptia.org.'));
 }
 
 function quiz(key, domain, st, save) {

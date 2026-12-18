@@ -5,7 +5,7 @@ A free, static training platform for entry-level cybersecurity roles, built from
 **Tracks:** SOC Analyst, GRC / Risk / Compliance, Cloud / IAM Security, Vulnerability Management / IT Security Support.
 
 **What is inside**
-- Cert practice: Security+ (SY0-701), A+ (220-1201/1202), SecAI+, SecurityX, CySA+. All questions are original; none come from exam dumps. It is a starter bank, not a complete course.
+- Cert practice: core certs first, Security+ (SY0-701, 40 questions), A+ (220-1201/1202, 30) and Network+ (N10-009, 30); then CySA+, SecAI+ and SecurityX as starter sets. All questions are original; none come from exam dumps. Banks are practice sets, not complete courses.
 - Day-in-the-life shift simulator: ticket board with priorities and an SLA clock, plus look-alike SIEM, mail triage, IAM console, vulnerability scanner and GRC register.
 - 12-week roadmap, portfolio projects, interview practice with a STAR builder, resume/JD keyword matcher, job-search links and an application tracker.
 - Market insights: what the postings actually ask for.
